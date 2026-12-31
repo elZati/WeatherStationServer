@@ -152,7 +152,7 @@ bool appendLog(const String& line) {
   size_t expected = line.length() + 2, written = 0;
   if (isNew) {
     f.print("time,uptime_s,status,depth_mm,low_mm,high_mm,valid_zones,air_c,chip_c,"
-            "ambient,reflectance_pct,ultrasonic_mm,height_mm,zero_board_mm,offset_mm");
+            "ambient,reflectance_pct,ultrasonic_mm,height_mm,zero_board_mm,offset_mm,window");
     for (int z = 0; z < ZONES; z++) f.printf(",d%02d", z);
     for (int z = 0; z < ZONES; z++) f.printf(",n%02d", z);
     f.println();
@@ -182,6 +182,7 @@ void takeReading() {
   line += number(burst.ambient, 1) + "," + number(burst.reflectance, 1) + "," + number(ultrasonicMm, 0) + ",";
   line += String(SENSOR_HEIGHT_MM) + ",";
   line += (cal.zeroSet ? String(cal.boardMm, 1) : String("")) + "," + String(cal.offsetMm, 1);
+  line += "," + String(WINDOW_FITTED);
   for (int z = 0; z < ZONES; z++) line += "," + number(burst.mm[z], 1);
   for (int z = 0; z < ZONES; z++) line += "," + String(burst.validFrames[z]);
 

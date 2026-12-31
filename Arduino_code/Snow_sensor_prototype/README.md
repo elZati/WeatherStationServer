@@ -21,12 +21,12 @@ Pins are listed in `config.h`.
 
 ## Calibrate
 
-Do this in dim light on bare, level paving, using the web page.
+Do this in dim light on bare, level paving, using the web page. Install the pole's ground base first: the zones nearest the pole can see its rim, which should be level with the paving.
 
 1. **Zero:** lay a flat white board of about 50 × 50 cm against the post so that it fills the laser's view. Enter its thickness and press **Set zero**. The board is white because the laser may read dark paving and white snow differently.
 2. **Span:** put a white-topped block of the same size in its place, about 100 mm high in total. Enter the height and press **Set span**. This finds the sensor's constant error.
 
-Repeat both after changing the height or tilt. Repeating the zero clears the span. The calibration survives a power cut.
+Repeat both after changing the height, the tilt or the window. Repeating the zero clears the span. The calibration survives a power cut.
 
 Bare paving should then read close to 0. If dark paving reads differently from the white board, note by how much, because that is one of the things the test is for.
 
@@ -41,6 +41,7 @@ Download `snowlog.csv` from the web page or take it from the card.
 | `depth_mm` | Snow depth, the median of all usable zones |
 | `low_mm`, `high_mm` | 10th and 90th percentile, showing how uneven the snow is |
 | `ambient` | Background light, to compare day with night |
+| `window` | 1 if the clear window was fitted, from `config.h` |
 | `d00`–`d63` | Raw distance per zone in mm; empty if unreliable |
 | `n00`–`n63` | Good frames per zone, out of 30 |
 
@@ -53,6 +54,16 @@ Download `snowlog.csv` from the web page or take it from the card.
 | `LASER_ERROR` | The laser did not answer; check the wiring |
 
 Raw distances are always saved, so depth can be recalculated later.
+
+## Testing with and without the window
+
+The housing can hold a thin clear window in front of the laser. It keeps moisture out, but light reflecting off it can distort readings at this short range.
+
+1. Test indoors without the window, with `WINDOW_FITTED` at 0.
+2. Fit the window, set `WINDOW_FITTED` to 1, upload, and calibrate again.
+3. Repeat the same board heights and compare. The log's `window` column tells the two apart.
+
+If the window makes readings worse, the sensor's own crosstalk calibration is the next thing to try. The code does not include it yet.
 
 ## Ultrasonic comparison
 

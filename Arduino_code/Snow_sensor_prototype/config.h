@@ -6,6 +6,10 @@
 
 #define LOG_EVERY_MINUTES 10
 
+// 1 while the clear window is in front of the laser, 0 when it is open. Only logged,
+// so the two can be compared. Set the zero and span again after changing it.
+#define WINDOW_FITTED 0
+
 // Set to 1 once the MaxBotix MB7380 is wired. Its raw distance is then logged too.
 #define ENABLE_ULTRASONIC 0
 #define ULTRASONIC_SECONDS 60
